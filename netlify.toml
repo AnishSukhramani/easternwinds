@@ -1,0 +1,3 @@
+# The site's public address is meant to appear in the page (link previews), so don't treat it as a leaked secret.
+[build.environment]
+  SECRETS_SCAN_OMIT_KEYS = "NEXT_PUBLIC_SITE_URL"

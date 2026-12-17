@@ -7,7 +7,13 @@ export const site = {
   tagline: "Know if anyone wants it. Before you build it.",
   description:
     "Describe your idea. Get an honest, sourced answer from real conversations, reviews and market data, before you spend months building it.",
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, ""),
+  // Falls back to the address Netlify (URL) or Vercel (VERCEL_PROJECT_PRODUCTION_URL) provides at build time.
+  url: (
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    process.env.URL ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "") ||
+    "http://localhost:3000"
+  ).replace(/\/$/, ""),
   // Optional. When empty, the page sends people to your X profile instead of an email address.
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",
   maker: {
