@@ -1,0 +1,31 @@
+.page {
+  padding: calc(var(--nav-h) + 96px) 0 120px;
+  min-height: 70vh;
+}
+
+.article {
+  max-width: 692px;
+}
+
+.lead {
+  margin: 24px 0 48px;
+  color: var(--ink-2);
+}
+
+.article h2 {
+  margin: 40px 0 10px;
+  font-family: var(--sf-display);
+  font-size: 24px;
+  line-height: 1.16667;
+  font-weight: 600;
+  letter-spacing: 0.009em;
+}
+
+.article p {
+  color: var(--ink-2);
+}
+
+.updated {
+  margin-top: 56px;
+  font-size: 12px;
+}

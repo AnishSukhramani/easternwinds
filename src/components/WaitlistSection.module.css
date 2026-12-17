@@ -1,0 +1,57 @@
+.section {
+  padding-top: 120px;
+  padding-bottom: 170px;
+  overflow: hidden;
+}
+
+.section::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -320px;
+  width: 1200px;
+  height: 640px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side at 35% 50%, rgba(48, 209, 88, 0.22), transparent),
+    radial-gradient(closest-side at 65% 50%, rgba(255, 159, 10, 0.16), transparent),
+    radial-gradient(closest-side, rgba(94, 139, 255, 0.2), transparent);
+  filter: blur(30px);
+  pointer-events: none;
+}
+
+.inner {
+  position: relative;
+  text-align: center;
+}
+
+.intro {
+  max-width: 640px;
+  margin: 26px auto 0;
+}
+
+.form {
+  max-width: 560px;
+  margin: 44px auto 0;
+}
+
+.fine {
+  margin-top: 18px;
+  color: #6e6e73;
+}
+
+.fine a {
+  color: #2997ff;
+}
+
+.fine a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 734px) {
+  .section {
+    padding-top: 88px;
+    padding-bottom: 120px;
+  }
+}

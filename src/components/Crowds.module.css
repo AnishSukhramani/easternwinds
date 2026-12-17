@@ -1,0 +1,293 @@
+.crowdPanel {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  align-items: center;
+  gap: 56px;
+  padding: 48px;
+  border-radius: 32px;
+  background: var(--paper-2);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 9px;
+}
+
+.person {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #e8e8ed;
+  color: #c7c7cc;
+  transition:
+    background-color 0.7s var(--ease),
+    color 0.7s var(--ease),
+    transform 0.7s var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+
+.person::before,
+.person::after {
+  content: "";
+  position: absolute;
+  background: currentColor;
+}
+
+.person::before {
+  width: 36%;
+  height: 36%;
+  left: 32%;
+  top: 19%;
+  border-radius: 50%;
+}
+
+.person::after {
+  width: 74%;
+  height: 56%;
+  left: 13%;
+  top: 62%;
+  border-radius: 50% 50% 0 0 / 70% 70% 0 0;
+}
+
+.on .yes {
+  background: rgba(48, 209, 88, 0.18);
+  color: #28b84c;
+}
+
+.on .maybe {
+  background: rgba(142, 142, 147, 0.2);
+  color: #8e8e93;
+}
+
+.on .no {
+  background: rgba(255, 159, 10, 0.2);
+  color: #f08c00;
+}
+
+.on .person {
+  transform: scale(1.04);
+}
+
+.tally {
+  min-width: 0;
+}
+
+.bar {
+  display: flex;
+  height: 10px;
+  border-radius: 10px;
+  overflow: hidden;
+  gap: 3px;
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+}
+
+.barYes {
+  background: #30d158;
+  border-radius: 10px 0 0 10px;
+}
+
+.barMaybe {
+  background: #aeaeb2;
+}
+
+.barNo {
+  background: #ff9f0a;
+  border-radius: 0 10px 10px 0;
+}
+
+.legend {
+  display: grid;
+  gap: 2px;
+  margin-top: 26px;
+}
+
+.legend div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.legend dt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink-2);
+}
+
+.legend dt i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.legend dd {
+  font-family: var(--sf-display);
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: 0.007em;
+  font-variant-numeric: tabular-nums;
+}
+
+.keyYes {
+  background: #30d158;
+}
+
+.keyMaybe {
+  background: #aeaeb2;
+}
+
+.keyNo {
+  background: #ff9f0a;
+}
+
+.objection {
+  margin-top: 24px;
+  font-family: var(--sf-display);
+  font-size: 21px;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: 0.011em;
+}
+
+.objection span {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--sf-text);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink-3);
+}
+
+.personas {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.persona {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 22px 22px;
+  border-radius: 24px;
+  background: var(--paper-2);
+}
+
+.personaHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.avatar_yes {
+  background: radial-gradient(circle at 35% 30%, #c8f5d4, #30d158);
+}
+
+.avatar_maybe {
+  background: radial-gradient(circle at 35% 30%, #f2f2f7, #aeaeb2);
+}
+
+.avatar_no {
+  background: radial-gradient(circle at 35% 30%, #ffe3b8, #ff9f0a);
+}
+
+.personaName {
+  display: block;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.personaRole {
+  display: block;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.quote {
+  margin: 16px 0 18px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.badge {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 4px 10px;
+  border-radius: 980px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.badge_yes {
+  background: rgba(48, 209, 88, 0.14);
+  color: #1f9e41;
+}
+
+.badge_maybe {
+  background: rgba(142, 142, 147, 0.16);
+  color: #6e6e73;
+}
+
+.badge_no {
+  background: rgba(255, 159, 10, 0.16);
+  color: #c46a00;
+}
+
+.note {
+  margin-top: 18px;
+  text-align: center;
+  color: var(--ink-3);
+}
+
+.note a {
+  color: inherit;
+}
+
+@media (max-width: 1068px) {
+  .crowdPanel {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    padding: 36px;
+  }
+
+  .personas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 734px) {
+  .crowdPanel {
+    padding: 24px 18px;
+    border-radius: 26px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(8, 1fr);
+    gap: 7px;
+  }
+
+  .personas {
+    grid-template-columns: 1fr;
+  }
+}
+
+.gridWrap {
+  margin-top: 48px;
+}

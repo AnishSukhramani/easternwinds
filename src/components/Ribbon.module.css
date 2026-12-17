@@ -1,0 +1,62 @@
+.ribbon {
+  position: absolute;
+  top: var(--nav-h);
+  left: 0;
+  right: 0;
+  z-index: 3;
+  height: var(--ribbon-h);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  /* Translucent, so the top of the phone shows through softly, like Apple's ribbon over the product. */
+  background: rgba(23, 23, 25, 0.82);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  color: #f5f5f7;
+  font-size: 14px;
+  line-height: 1.3;
+  letter-spacing: -0.016em;
+  text-align: center;
+}
+
+.ribbon p {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ribbon sup a {
+  color: inherit;
+}
+
+.short {
+  display: none;
+}
+
+.link {
+  color: #2997ff;
+  white-space: nowrap;
+}
+
+.link::after {
+  content: " ›";
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 734px) {
+  .ribbon {
+    font-size: 12px;
+  }
+
+  .long {
+    display: none;
+  }
+
+  .short {
+    display: inline;
+  }
+}

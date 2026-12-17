@@ -1,0 +1,60 @@
+.section {
+  position: relative;
+  padding-block: 140px;
+}
+
+.sticky {
+  position: relative;
+}
+
+.text {
+  font-family: var(--sf-display);
+  font-size: 48px;
+  line-height: 1.16;
+  font-weight: 600;
+  letter-spacing: -0.003em;
+  color: #f5f5f7;
+}
+
+.word {
+  transition: opacity 0.25s linear;
+  will-change: opacity;
+}
+
+.finale {
+  display: block;
+  margin-top: 0.6em;
+}
+
+/* Enabled by JS: the section becomes tall and the text pins while it lights up. */
+.active {
+  height: 280vh;
+  padding: 0;
+}
+
+.active .sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  align-items: center;
+}
+
+@media (max-width: 1068px) {
+  .text {
+    font-size: 40px;
+    line-height: 1.17;
+  }
+}
+
+@media (max-width: 734px) {
+  .text {
+    font-size: 30px;
+    line-height: 1.2;
+  }
+
+  .active {
+    height: 300vh;
+  }
+}

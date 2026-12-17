@@ -1,0 +1,213 @@
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  color: var(--fg);
+  background: transparent;
+  transition:
+    background-color 0.5s var(--ease),
+    color 0.5s var(--ease),
+    box-shadow 0.5s var(--ease);
+}
+
+.dark {
+  --fg: #f5f5f7;
+  --fg-2: rgba(245, 245, 247, 0.8);
+  --bg: rgba(22, 22, 23, 0.72);
+  --menu-bg: rgba(22, 22, 23, 0.97);
+  --line: rgba(255, 255, 255, 0.14);
+}
+
+.light {
+  --fg: #1d1d1f;
+  --fg-2: rgba(29, 29, 31, 0.8);
+  --bg: rgba(251, 251, 253, 0.74);
+  --menu-bg: rgba(251, 251, 253, 0.97);
+  --line: rgba(0, 0, 0, 0.14);
+}
+
+.solid {
+  background: var(--bg);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: inset 0 -1px 0 var(--line);
+}
+
+.inner {
+  width: 980px;
+  height: var(--nav-h);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--sf-display);
+  font-size: 21px;
+  line-height: 1.14286;
+  font-weight: 600;
+  letter-spacing: 0.011em;
+  white-space: nowrap;
+}
+
+.links {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-inline: 44px;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.links a {
+  color: var(--fg-2);
+  white-space: nowrap;
+  transition: color 0.2s var(--ease);
+}
+
+.links a:hover {
+  color: var(--fg);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.cta {
+  font-weight: 400;
+}
+
+.menuButton {
+  display: none;
+  width: 30px;
+  height: 30px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--fg-2);
+  cursor: pointer;
+  transition: transform 0.4s var(--ease);
+}
+
+.open .menuButton {
+  transform: rotate(180deg);
+}
+
+.menu {
+  position: absolute;
+  inset: var(--nav-h) 0 auto 0;
+  /* Nested backdrop blurs don't stack, so the dropdown is near-opaque instead. */
+  background: var(--menu-bg);
+  box-shadow:
+    inset 0 -1px 0 var(--line),
+    0 24px 40px rgba(0, 0, 0, 0.18);
+  animation: drop 0.35s var(--ease-out);
+}
+
+.menu[hidden] {
+  display: none;
+}
+
+.menu ul {
+  width: 87.5%;
+  margin-inline: auto;
+  padding: 8px 0 18px;
+}
+
+.menu li + li {
+  border-top: 1px solid var(--line);
+}
+
+.menu a {
+  display: block;
+  padding: 14px 0;
+  font-size: 17px;
+  color: var(--fg);
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@media (max-width: 1068px) {
+  .inner {
+    width: 692px;
+  }
+
+  .links {
+    gap: 18px;
+    padding-inline: 32px;
+  }
+
+  .links .extra {
+    display: none;
+  }
+
+  .menuButton {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 734px) {
+  .inner {
+    width: 87.5%;
+    gap: 8px;
+  }
+
+  .brand {
+    font-size: 19px;
+    margin-right: auto;
+  }
+
+  .links {
+    display: none;
+  }
+
+  .menuButton {
+    display: inline-flex;
+  }
+
+  .actions {
+    gap: 6px;
+  }
+}
+
+/* Tablet: core links are already in the bar, so the menu lists only the rest. */
+@media (min-width: 735px) and (max-width: 1068px) {
+  .menuCore {
+    display: none;
+  }
+
+  .menu li:not(.menuCore) ~ li:not(.menuCore) {
+    border-top: 1px solid var(--line);
+  }
+
+  .menu ul {
+    width: 692px;
+  }
+}
+
+@media (min-width: 1069px) {
+  .menu {
+    display: none !important;
+  }
+}
+
+/* Apple's dark nav has no bottom edge; keep the hairline only on light sections. */
+.dark.solid {
+  box-shadow: none;
+}
